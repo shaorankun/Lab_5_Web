@@ -1,35 +1,36 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import UserProfile from './components/UserProfile';
+import Part3Demo from './components/Part3Demo';
+import Part4Demo from './components/Part4Demo'; // Import Part 4
 
-function App() {
-  const [count, setCount] = useState(0)
+// Ex 2.3: Lazy load Dashboard
+const Dashboard = lazy(() => import('./components/Dashboard'));
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+const App = () => {
+    return (
+        <Router>
+            <nav style={{ padding: '15px', background: '#f0f0f0', borderBottom: '1px solid #ddd' }}>
+                <div style={{ display: 'flex', gap: '20px' }}>
+                    <Link to="/">Part 1: State</Link>
+                    <Link to="/dashboard">Part 2: Performance</Link>
+                    <Link to="/part3">Part 3: Patterns</Link>
+                    <Link to="/part4" style={{ fontWeight: 'bold', color: 'blue' }}>Part 4: Testing & Errors</Link>
+                </div>
+            </nav>
 
-export default App
+            <div className="main-content">
+                <Suspense fallback={<div style={{ padding: '20px' }}>Loading...</div>}>
+                    <Routes>
+                        <Route path="/" element={<UserProfile userId={1} />} />
+                        <Route path="/dashboard" element={<Dashboard />} />
+                        <Route path="/part3" element={<Part3Demo />} />
+                        <Route path="/part4" element={<Part4Demo />} />
+                    </Routes>
+                </Suspense>
+            </div>
+        </Router>
+    );
+};
+
+export default App;
